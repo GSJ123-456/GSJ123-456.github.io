@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>龚圣杰 · 个人主页</title>
+    <style>
+        /* ===== Reset & Base ===== */
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif;
+            background: #fafbfc;
+            color: #1e293b;
+            line-height: 1.7;
+        }
+        a { color: inherit; text-decoration: none; }
+        ul { list-style: none; }
+
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 3px; }
+
+        /* ===== Reusable ===== */
+        .section {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 88px 24px;
+        }
+        .section-title {
+            font-size: 30px;
+            font-weight: 700;
+            margin-bottom: 52px;
+            text-align: center;
+            position: relative;
+        }
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 48px;
+            height: 3px;
+            background: linear-gradient(90deg, #0f766e, #14b8a6);
+            border-radius: 2px;
+            margin: 14px auto 0;
+        }
+
+        /* ===== Hero ===== */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 24px;
+            background: linear-gradient(135deg, #0f172a 0%, #134e4a 60%, #0f172a 100%);
+            color: #f1f5f9;
+            position: relative;
+            overflow: hidden;
+        }
+        .hero::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background:
+                radial-gradient(ellipse at 20% 40%, rgba(20,184,166,0.15) 0%, transparent 50%),
+                radial-gradient(ellipse at 80% 60%, rgba(13,148,136,0.10) 0%, transparent 50%);
+        }
+        .hero-content { position: relative; z-index: 1; }
+        .hero-avatar {
+            width: 128px; height: 128px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #0f766e, #14b8a6);
+            display: flex; align-items: center; justify-content: center;
+            font-size: 50px; font-weight: 700; color: #fff;
+            margin: 0 auto 28px;
+            box-shadow: 0 8px 40px rgba(20,184,166,0.3);
+            user-select: none;
+        }
+        .hero h1 {
+            font-size: clamp(40px, 6vw, 60px);
+            font-weight: 800;
+            letter-spacing: 3px;
+        }
+        .hero .subtitle {
+            font-size: clamp(17px, 2.5vw, 23px);
+            color: #94a3b8;
+            margin-top: 12px;
+            font-weight: 300;
+        }
+        .hero-tags {
+            display: flex; flex-wrap: wrap; justify-content: center; gap: 10px;
+            margin-top: 30px;
+        }
+        .hero-tags span {
+            padding: 7px 20px;
+            border-radius: 999px;
+            font-size: 13px;
+            background: rgba(255,255,255,0.07);
+            border: 1px solid rgba(255,255,255,0.10);
+            color: #cbd5e1;
+        }
+        .hero-stats {
+            display: flex; gap: 48px;
+            margin-top: 44px;
+            justify-content: center;
+        }
+        .hero-stats div { text-align: center; }
+        .hero-stats .num {
+            font-size: 32px; font-weight: 800;
+            background: linear-gradient(135deg, #14b8a6, #2dd4bf);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .hero-stats .label {
+            font-size: 12px; color: #64748b;
+            margin-top: 2px;
+        }
+        .hero-scroll {
+            position: absolute; bottom: 40px; z-index: 1;
+            color: #64748b; font-size: 13px;
+            animation: bounce 2s infinite;
+        }
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(8px); }
+        }
+
+        /* ===== About ===== */
+        .about-wrap {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        .about-bio {
+            background: #fff;
+            border-radius: 20px;
+            padding: 36px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+            border: 1px solid #f1f5f9;
+            text-align: center;
+            font-size: 16px;
+            color: #475569;
+        }
+        .about-bio strong { color: #0f766e; }
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-top: 24px;
+        }
+        .about-card {
+            background: #fff;
+            border-radius: 16px;
+            padding: 28px;
+            border: 1px solid #f1f5f9;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        .about-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 24px rgba(0,0,0,0.06);
+        }
+        .about-card h3 {
+            font-size: 17px;
+            margin-bottom: 14px;
+            display: flex; align-items: center; gap: 8px;
+        }
+        .about-card p, .about-card li { color: #475569; font-size: 15px; }
+        .about-card li + li { margin-top: 8px; }
+        .about-card li::before {
+            content: '▸';
+            color: #14b8a6;
+            font-weight: 700;
+            margin-right: 8px;
+        }
+
+        /* ===== Timeline ===== */
+        .timeline-bg { background: #f1f5f9; }
+        .timeline {
+            max-width: 700px;
+            margin: 0 auto;
+            position: relative;
+            padding-left: 32px;
+        }
+        .timeline::before {
+            content: '';
+            position: absolute; left: 7px; top: 8px; bottom: 8px;
+            width: 2px;
+            background: #cbd5e1;
+        }
+        .timeline-item {
+            position: relative;
+            padding-bottom: 44px;
+        }
+        .timeline-item:last-child { padding-bottom: 0; }
+        .timeline-dot {
+            position: absolute; left: -32px; top: 6px;
+            width: 16px; height: 16px;
+            border-radius: 50%;
+            background: #fff;
+            border: 3px solid #0f766e;
+            box-shadow: 0 0 0 4px #f1f5f9;
+        }
+        .timeline-item:nth-child(2) .timeline-dot { border-color: #14b8a6; }
+        .timeline-item:nth-child(3) .timeline-dot { border-color: #2dd4bf; }
+        .timeline-date {
+            font-size: 13px;
+            color: #94a3b8;
+            margin-bottom: 4px;
+        }
+        .timeline-title {
+            font-size: 18px;
+            font-weight: 600;
+        }
+        .timeline-desc {
+            font-size: 14px;
+            color: #64748b;
+            margin-top: 6px;
+        }
+
+        /* ===== Skills ===== */
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 24px;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        .skill-group {
+            background: #fff;
+            border-radius: 16px;
+            padding: 28px 28px 20px;
+            border: 1px solid #f1f5f9;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+        }
+        .skill-group h3 {
+            font-size: 16px;
+            margin-bottom: 18px;
+            color: #0f766e;
+        }
+        .skill-item {
+            display: flex; align-items: center; gap: 12px;
+            padding: 10px 0;
+        }
+        .skill-icon {
+            width: 36px; height: 36px;
+            border-radius: 10px;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 16px;
+            flex-shrink: 0;
+        }
+        .skill-icon.bank { background: #ecfdf5; }
+        .skill-icon.finance { background: #f0f9ff; }
+        .skill-icon.data { background: #f5f3ff; }
+        .skill-icon.learn { background: #fff7ed; }
+        .skill-icon.lead { background: #fef2f2; }
+        .skill-icon.digi { background: #f0fdfa; }
+        .skill-info { flex: 1; }
+        .skill-name { font-size: 14px; font-weight: 500; }
+        .skill-desc { font-size: 12px; color: #94a3b8; margin-top: 1px; }
+
+        /* ===== Learn ===== */
+        .learn-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 20px;
+        }
+        .learn-card {
+            background: #fff;
+            border-radius: 16px;
+            padding: 28px;
+            border: 1px solid #f1f5f9;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+            text-align: center;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        .learn-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 28px rgba(0,0,0,0.07);
+        }
+        .learn-card .emoji {
+            font-size: 40px;
+            display: block;
+            margin-bottom: 12px;
+        }
+        .learn-card h3 { font-size: 17px; margin-bottom: 6px; }
+        .learn-card p { font-size: 13px; color: #64748b; }
+
+        /* ===== Quote ===== */
+        .quote-section {
+            background: linear-gradient(135deg, #0f172a, #134e4a);
+            color: #f1f5f9;
+            text-align: center;
+            padding: 80px 24px;
+        }
+        .quote-section blockquote {
+            max-width: 640px;
+            margin: 0 auto;
+            font-size: clamp(18px, 3vw, 26px);
+            font-weight: 300;
+            line-height: 1.8;
+        }
+        .quote-section cite {
+            display: block;
+            margin-top: 20px;
+            font-size: 14px;
+            color: #5eead4;
+            font-style: normal;
+        }
+
+        /* ===== Contact ===== */
+        .contact-cards {
+            display: flex; flex-wrap: wrap; justify-content: center; gap: 16px;
+            max-width: 600px; margin: 0 auto;
+        }
+        .contact-card {
+            background: #fff;
+            border-radius: 12px;
+            padding: 20px 28px;
+            border: 1px solid #f1f5f9;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+            display: flex; align-items: center; gap: 12px;
+            font-size: 15px;
+            transition: transform 0.2s, box-shadow 0.2s;
+            min-width: 200px;
+        }
+        .contact-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 24px rgba(0,0,0,0.06);
+        }
+        .contact-icon {
+            width: 40px; height: 40px;
+            border-radius: 10px;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 18px;
+            color: #fff;
+            flex-shrink: 0;
+        }
+        .contact-icon.email { background: #0f766e; }
+        .contact-icon.phone { background: #0891b2; }
+        .contact-icon.wechat { background: #10b981; }
+        .contact-icon.linkedin { background: #1e293b; }
+        .contact-label { font-size: 12px; color: #94a3b8; }
+
+        /* ===== Footer ===== */
+        footer {
+            text-align: center;
+            padding: 40px 24px;
+            font-size: 13px;
+            color: #94a3b8;
+            border-top: 1px solid #f1f5f9;
+        }
+
+        /* ===== Responsive ===== */
+        @media (max-width: 640px) {
+            .section { padding: 60px 20px; }
+            .section-title { font-size: 26px; margin-bottom: 36px; }
+            .about-grid { grid-template-columns: 1fr; }
+            .hero-stats { gap: 28px; }
+            .hero-stats .num { font-size: 26px; }
+            .hero-avatar { width: 100px; height: 100px; font-size: 38px; }
+            .contact-card { min-width: unset; flex: 1; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ===== Hero ===== -->
+    <header class="hero">
+        <div class="hero-content">
+            <div class="hero-avatar">圣</div>
+            <h1>龚圣杰</h1>
+            <p class="subtitle">银行从业者 · 终身学习者 · 追求卓越</p>
+            <div class="hero-tags">
+                <span>🏦 银行</span>
+                <span>📊 金融分析</span>
+                <span>📚 持续学习</span>
+                <span>🤝 团队协作</span>
+            </div>
+            <div class="hero-stats">
+                <div><div class="num">10+</div><div class="label">年银行经验</div></div>
+                <div><div class="num">∞</div><div class="label">学习热情</div></div>
+                <div><div class="num">💯</div><div class="label">追求卓越</div></div>
+            </div>
+        </div>
+        <div class="hero-scroll">向下滚动</div>
+    </header>
+
+    <!-- ===== About ===== -->
+    <section class="section" id="about">
+        <h2 class="section-title">关于我</h2>
+        <div class="about-wrap">
+            <div class="about-bio">
+                <p>
+                    <strong>龚圣杰</strong>，一位扎根银行、心怀远方的金融从业者。
+                    在严谨的银行业务中锤炼出<strong>精准与专业</strong>，
+                    在持续的学习中保持着<strong>好奇与激情</strong>。
+                    我相信：最好的投资，是投资自己。
+                </p>
+            </div>
+            <div class="about-grid">
+                <div class="about-card">
+                    <h3>🏦 职业信条</h3>
+                    <p>
+                        在银行工作的每一天，都用专业与诚信守护客户的信任。
+                        风险控制是底线，客户服务是初心。
+                    </p>
+                </div>
+                <div class="about-card">
+                    <h3>📚 学习理念</h3>
+                    <p>
+                        世界在变，唯有学习让人不被淘汰。
+                        从金融政策到科技前沿，始终保持空杯心态。
+                    </p>
+                </div>
+                <div class="about-card">
+                    <h3>⭐ 核心优势</h3>
+                    <ul>
+                        <li>扎实的银行业务知识与合规意识</li>
+                        <li>快速学习与适应变化的能力</li>
+                        <li>出色的沟通与团队协作能力</li>
+                    </ul>
+                </div>
+                <div class="about-card">
+                    <h3>🌱 日常坚持</h3>
+                    <ul>
+                        <li>每天阅读金融资讯与行业报告</li>
+                        <li>每周精读一本非虚构书籍</li>
+                        <li>持续更新专业知识与技能</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== Timeline ===== -->
+    <section class="section timeline-bg" id="experience">
+        <h2 class="section-title">职业经历</h2>
+        <div class="timeline">
+            <div class="timeline-item">
+                <div class="timeline-dot"></div>
+                <div class="timeline-date">2021 — 至今</div>
+                <div class="timeline-title">资深银行专员</div>
+                <div class="timeline-desc">
+                    负责客户综合金融方案设计与风险管理，多次获得支行优秀员工称号，
+                    持续保持零投诉、零差错的业务记录。
+                </div>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-dot"></div>
+                <div class="timeline-date">2017 — 2021</div>
+                <div class="timeline-title">银行客户经理</div>
+                <div class="timeline-desc">
+                    深耕对公与零售业务，累计服务客户 500+ 位，
+                    连续三年超额完成业绩指标，荣获分行营销能手称号。
+                </div>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-dot"></div>
+                <div class="timeline-date">2014 — 2017</div>
+                <div class="timeline-title">银行柜员 · 起步</div>
+                <div class="timeline-desc">
+                    从一线柜员做起，熟悉银行基础业务流程，
+                    以耐心细致的服务赢得客户好评，夯实了金融专业根基。
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== Skills ===== -->
+    <section class="section" id="skills">
+        <h2 class="section-title">专业能力</h2>
+        <div class="skills-grid">
+            <div class="skill-group">
+                <h3>🏦 银行业务</h3>
+                <div class="skill-item">
+                    <div class="skill-icon bank">💰</div>
+                    <div class="skill-info"><div class="skill-name">财富管理</div><div class="skill-desc">理财规划、资产配置</div></div>
+                </div>
+                <div class="skill-item">
+                    <div class="skill-icon bank">🏛</div>
+                    <div class="skill-info"><div class="skill-name">对公业务</div><div class="skill-desc">企业结算、信贷管理</div></div>
+                </div>
+                <div class="skill-item">
+                    <div class="skill-icon bank">🔒</div>
+                    <div class="skill-info"><div class="skill-name">合规风控</div><div class="skill-desc">反洗钱、风险识别</div></div>
+                </div>
+            </div>
+            <div class="skill-group">
+                <h3>📊 学习拓展</h3>
+                <div class="skill-item">
+                    <div class="skill-icon finance">📈</div>
+                    <div class="skill-info"><div class="skill-name">金融分析</div><div class="skill-desc">市场分析、宏观经济学</div></div>
+                </div>
+                <div class="skill-item">
+                    <div class="skill-icon data">🖥</div>
+                    <div class="skill-info"><div class="skill-name">数据分析</div><div class="skill-desc">Excel、SQL、数据可视化</div></div>
+                </div>
+                <div class="skill-item">
+                    <div class="skill-icon learn">🌐</div>
+                    <div class="skill-info"><div class="skill-name">持续学习</div><div class="skill-desc">金融科技、数字化转型</div></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== Learn ===== -->
+    <section class="section timeline-bg" id="learning">
+        <h2 class="section-title">学习之路</h2>
+        <div class="learn-grid">
+            <div class="learn-card">
+                <span class="emoji">📖</span>
+                <h3>每日阅读</h3>
+                <p>财经早报、行业深度、政策解读，每天进步一点点</p>
+            </div>
+            <div class="learn-card">
+                <span class="emoji">🎓</span>
+                <h3>资格认证</h3>
+                <p>AFP 金融理财师、基金从业、银行从业资格</p>
+            </div>
+            <div class="learn-card">
+                <span class="emoji">🧠</span>
+                <h3>跨界学习</h3>
+                <p>科技趋势、管理思维、心理学，拓宽认知边界</p>
+            </div>
+            <div class="learn-card">
+                <span class="emoji">🤝</span>
+                <h3>交流分享</h3>
+                <p>参与行业交流会，与优秀者同行，在分享中成长</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== Quote ===== -->
+    <section class="quote-section">
+        <blockquote>
+            "学习是唯一的复利—— 它不会辜负任何一个坚持的人。<br>
+             在银行，我守护财富；在学习中，我增值人生。"
+            <cite>—— 龚圣杰</cite>
+        </blockquote>
+    </section>
+
+    <!-- ===== Contact ===== -->
+    <section class="section" id="contact">
+        <h2 class="section-title">联系我</h2>
+        <div class="contact-cards">
+            <div class="contact-card">
+                <div class="contact-icon email">✉</div>
+                <div><div class="contact-label">邮箱</div>gongshengjie@example.com</div>
+            </div>
+            <div class="contact-card">
+                <div class="contact-icon phone">📞</div>
+                <div><div class="contact-label">电话</div>+86 139-0000-0000</div>
+            </div>
+            <div class="contact-card">
+                <div class="contact-icon wechat">💬</div>
+                <div><div class="contact-label">微信</div>gsj_banker</div>
+            </div>
+            <div class="contact-card">
+                <div class="contact-icon linkedin">🔗</div>
+                <div><div class="contact-label">LinkedIn</div>linkedin.com/in/gsj</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== Footer ===== -->
+    <footer>
+        &copy; 2026 龚圣杰 &middot; 学无止境，行以致远
+    </footer>
+
+</body>
+</html>
